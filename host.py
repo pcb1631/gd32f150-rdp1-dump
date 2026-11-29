@@ -103,6 +103,8 @@ def dump_chunk(
             f"chunk {index}: {address:#010x} (attempt {attempt})",
             flush=True,
         )
+
+        run(sock, "poll off", quiet=True)
         run(sock, f"mww {ADDR:#x} {address:#x}", quiet=True)
         run(sock, f"mww {LEN:#x} {CHUNK_SIZE:#x}", quiet=True)
         run(sock, f"mww {DONE:#x} 0", quiet=True)
@@ -110,14 +112,14 @@ def dump_chunk(
         run(sock, f"mww {CMD:#x} 1", quiet=True)
         time.sleep(0.05)
 
-        # Drop only CDBGPWRUPREQ so the core can read flash.  CSYSPWRUPREQ
-        # stays set, and the host reasserts both after the copy.
+        # Drop only CDBGPWRUPREQ so the core can read flash.  CSYSPWRUPREQ stays set, and the host reasserts both after the copy.
         run(sock, "stm32f1x.dap dpreg 0x4 0x40000000", quiet=True)
         time.sleep(clear_seconds)
         run(sock, "stm32f1x.dap dpreg 0x4 0x50000000", quiet=True)
 
         done = word(sock, DONE)
         fault = word(sock, FAULT)
+        run(sock, "poll on", quiet=True)
         print(f"done={done:#x} fault={fault:#x}", flush=True)
         if done == 1 and fault == 0:
             with tempfile.TemporaryDirectory() as tmp:
@@ -148,7 +150,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("./dump.bin"))
     parser.add_argument("--start", type=int, default=0, help="first 4 KiB chunk")
     parser.add_argument("--chunks", type=int, default=16, help="number of chunks")
-    parser.add_argument("--clear-seconds", type=float, default=8.0)
+    parser.add_argument("--clear-seconds", type=float, default=1.0)
     parser.add_argument("--attempts", type=int, default=3)
     args = parser.parse_args()
 

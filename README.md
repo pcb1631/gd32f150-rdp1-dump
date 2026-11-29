@@ -83,7 +83,9 @@ For each chunk the host writes the address and length, sets `CMD = 1`, waits 50 
  
 ## Timing Notes
  
-The dumper waits about 3 seconds (probably not needed) to give the host time to clear `CDBGPWRUPREQ` before proceeding, the host's default 8s is a safety margin above that. the loop timing suggested a core clock below the expected 72 MHz, roughly 8 MHz, though neither the active clock source nor the exact frequency was confirmed.
+~~The dumper waits about 3 seconds (probably not needed) to give the host time to clear `CDBGPWRUPREQ` before proceeding, the host's default 8s is a safety margin above that. the loop timing suggested a core clock below the expected 72 MHz, roughly 8 MHz, though neither the active clock source nor the exact frequency was confirmed.~~
  
-After a fresh dump, the first chunk attempt may end with `DONE = 0` and fail. A retry succeeded in the recorded run.
+openocd polls the target every 100 ms in the background. If it polls while debug power is down, AHB-AP access fails, then re-asserts `CDBGPWRUPREQ` and locks flash again. The dumper then faults or locks up, `DONE` stays `0`, and the attempt fails. The openocd log shows `Polling target stm32f1x.cpu failed, trying to reexamine` followed by `clearing lockup after double fault`.
+
+So openocd polling is disabled while the SRAM dumper is running.
  

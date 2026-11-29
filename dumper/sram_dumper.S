@@ -59,9 +59,8 @@ wait_cmd:
     /*
      * Give the host time to clear CDBGPWRUPREQ. 
      * 4000000 iterations take about 3s. Not sure why its running at 8MHz
-     * The host also uses an 8s clear window and retries a failed chunk.
      */
-    ldr r3, =4000000
+    ldr r3, = 100000
 delay:
     subs r3, r3, #1
     bne delay
