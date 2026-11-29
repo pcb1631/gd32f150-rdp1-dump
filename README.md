@@ -16,8 +16,8 @@ https://github.com/user-attachments/assets/cbb7b7af-af9c-4bc5-a744-499b657d61ce
 
 
 ## Requirements
-- Debugger (I used RP2040)
-- GD32F150R8T6 (device id = 0x13030410)
+- SWD Probe (I used RP2040)
+- GD32F150R8T6 or similar (device id = 0x13030410)
 ## Build
  
 ```sh
@@ -92,3 +92,10 @@ openocd polls the target every 100 ms in the background. If it polls while debug
 
 So openocd polling is disabled while the SRAM dumper is running.
  
+## Working chips
+- GD32F150R8T6 unknown manufacture date with Pi Pico (Video above)
+
+- GD32F150C8T6 CENA070AJ2346 with ST-Link
+https://github.com/user-attachments/assets/1ce2d3c2-5dbe-4ab3-9d4b-d843baea9a3e
+
+
