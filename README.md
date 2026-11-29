@@ -7,7 +7,10 @@ This proof of concept demonstrates an SRAM-assisted readout of RDP1-protected fl
  
 The dumper can read from flash in the range `0x08000000..0x0800FFFF`. It does not call the FMC, does not unlock flash, and does not touch option bytes. The host writes DAP control registers and SRAM through the debugger, and clears `CDBGPWRUPREQ` while each chunk is copied.
  
-https://github.com/user-attachments/assets/70245a5a-96dc-4752-aa36-cb83f2535a62
+
+https://github.com/user-attachments/assets/cbb7b7af-af9c-4bc5-a744-499b657d61ce
+
+
 
 
 
