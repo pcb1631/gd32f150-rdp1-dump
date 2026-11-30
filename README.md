@@ -1,5 +1,3 @@
-<img width="800" height="780" alt="image" src="https://github.com/user-attachments/assets/7bd8f061-4ea6-4c91-ad32-57ef6462ae1c" /># GD32F150R8T6 RDP1 Bypass PoC
- 
 This proof of concept demonstrates an SRAM-assisted readout of RDP1-protected flash on a GD32F150R8T6. It was inspired by the published GigaVulnerability #2 research.
  
 - Kovrizhnykh, A. — [GigaVulnerability: readout protection bypass on GigaDevice GD32 MCUs](https://ptswarm.com/blog/gigavulnerability-readout-protection-bypass-on-gigadevice-gd32-mcus/)
