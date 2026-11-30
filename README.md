@@ -1,4 +1,4 @@
-# GD32F150R8T6 RDP1 Bypass PoC
+<img width="800" height="780" alt="image" src="https://github.com/user-attachments/assets/7bd8f061-4ea6-4c91-ad32-57ef6462ae1c" /># GD32F150R8T6 RDP1 Bypass PoC
  
 This proof of concept demonstrates an SRAM-assisted readout of RDP1-protected flash on a GD32F150R8T6. It was inspired by the published GigaVulnerability #2 research.
  
@@ -87,7 +87,16 @@ For each chunk the host writes the address and length, sets `CMD = 1`, waits 50 
 ## Timing Notes
  
 ~~The dumper waits about 3 seconds (probably not needed) to give the host time to clear `CDBGPWRUPREQ` before proceeding, the host's default 8s is a safety margin above that. the loop timing suggested a core clock below the expected 72 MHz, roughly 8 MHz, though neither the active clock source nor the exact frequency was confirmed.~~
- 
+
+**You may need to adjust --clear-seconds or iterations in the dumper's delay loop according to your chip. Insufficient wait has been shown to drop some bytes, manifesting as zeros in an image.**
+
+<img width="801" height="108" alt="image" src="https://github.com/user-attachments/assets/aa2ab6ad-3a62-4e4a-8868-184f6e36d9d9" />
+
+<img width="802" height="107" alt="image" src="https://github.com/user-attachments/assets/4bf0f176-cd84-48a7-9293-11b8d766e41b" />
+
+
+
+
 openocd polls the target every 100 ms in the background. If it polls while debug power is down, AHB-AP access fails, then re-asserts `CDBGPWRUPREQ` and locks flash again. The dumper then faults or locks up, `DONE` stays `0`, and the attempt fails. The openocd log shows `Polling target stm32f1x.cpu failed, trying to reexamine` followed by `clearing lockup after double fault`.
 
 So openocd polling is disabled while the SRAM dumper is running.
